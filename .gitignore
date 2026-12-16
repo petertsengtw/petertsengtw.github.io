@@ -16,3 +16,6 @@ _posts/private/
 
 # --- 工具的本機設定 ---
 .claude/
+
+# --- 相簿原始照片（含拍攝位置，不上傳） ---
+photo_inbox/

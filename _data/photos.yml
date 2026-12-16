@@ -1,0 +1,44 @@
+# 相簿資料。用 python3 bin/add_photos.py 新增，之後在這裡補 caption、place、tags。
+# 選填欄位 post: 填文章網址，燈箱裡會出現「閱讀文章」連結。
+
+- image: /assets/photos/2024-12-18-223cfbac.jpg
+  thumb: /assets/photos/2024-12-18-223cfbac-thumb.jpg
+  date: "2024-12-18"
+  caption: "回顧 2024"
+  place: "花蓮"
+  tags: [花蓮]
+
+- image: /assets/photos/2025-06-13-f964d940.jpg
+  thumb: /assets/photos/2025-06-13-f964d940-thumb.jpg
+  date: "2025-06-13"
+  caption: "健保 30 週年研討會：偏鄉健康"
+  place: "花蓮慈濟醫院"
+  tags: [工作]
+
+- image: /assets/photos/2025-06-13-36b30738.jpg
+  thumb: /assets/photos/2025-06-13-36b30738-thumb.jpg
+  date: "2025-06-13"
+  caption: "健保 30 週年研討會：PACE 長者整合照護"
+  place: "花蓮慈濟醫院"
+  tags: [工作]
+
+- image: /assets/photos/2025-09-19-cf46aceb.jpg
+  thumb: /assets/photos/2025-09-19-cf46aceb-thumb.jpg
+  date: "2025-09-19"
+  caption: "讀心社好書分享會：《她的名字叫安地斯・亞馬遜》"
+  place: ""
+  tags: [讀書會]
+
+- image: /assets/photos/2025-12-02-108c600a.jpg
+  thumb: /assets/photos/2025-12-02-108c600a-thumb.jpg
+  date: "2025-12-02"
+  caption: "中午，我在海邊，沒吃，看海"
+  place: "七星潭"
+  tags: [花蓮]
+
+- image: /assets/photos/2026-09-22-46f3cd5c.jpg
+  thumb: /assets/photos/2026-09-22-46f3cd5c-thumb.jpg
+  date: "2026-09-22"
+  caption: "電腦對局理論課：老人沒有時間懷舊了，該寫 BFS 了"
+  place: ""
+  tags: [在職進修]

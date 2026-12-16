@@ -1,0 +1,57 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+
+{% assign photos = site.data.photos | sort: "date" | reverse %}
+{% assign all_tags = "" | split: "" %}
+{% for p in photos %}{% if p.tags %}{% assign all_tags = all_tags | concat: p.tags %}{% endif %}{% endfor %}
+{% assign all_tags = all_tags | uniq %}
+
+<div class="photo-filter">
+  <button type="button" class="btn" data-tag="" aria-pressed="true">全部</button>
+  {% for t in all_tags %}<button type="button" class="btn" data-tag="{{ t | escape }}" aria-pressed="false">{{ t | escape }}</button>{% endfor %}
+</div>
+
+{% comment %} 網址加 ?view：避免主題內建燈箱也抓到這些連結，一次開兩層。 {% endcomment %}
+<div class="photo-grid">
+  {% for p in photos %}
+  {% capture meta %}{{ p.date }}{% if p.place %} · {{ p.place }}{% endif %}{% for t in p.tags %} #{{ t }}{% endfor %}{% if p.post %} · <a href="{{ p.post | relative_url }}">閱讀文章</a>{% endif %}{% endcapture %}
+  <a class="photo-item" href="{{ p.image | relative_url }}?view" data-type="image" data-tags="|{{ p.tags | join: '|' | escape }}|"
+     data-title="{{ p.caption | escape }}" data-description="{{ meta | strip | escape }}">
+    <img src="{{ p.thumb | relative_url }}" alt="{{ p.caption | default: p.date | escape }}" loading="lazy">
+  </a>
+  {% endfor %}
+</div>
+
+<style>
+  .photo-filter { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: 1em; }
+  .photo-filter .btn { margin: 0; cursor: pointer; }
+  .photo-filter .btn[aria-pressed="true"] { border-color: var(--site-accent) !important; color: var(--site-accent) !important; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .photo-item { display: block; aspect-ratio: 1; overflow: hidden; }
+  .photo-item[hidden] { display: none; }
+  .photo-item img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+  .glightbox-clean .gslide-description { background: var(--site-bg-alt); }
+  .glightbox-clean .gslide-title { color: var(--site-heading) !important; font-family: var(--site-font-body) !important; }
+  .glightbox-clean .gslide-desc, .glightbox-clean .gslide-desc a { color: var(--site-fg) !important; font-family: var(--site-font-body) !important; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+<script>
+  (function () {
+    var items = document.querySelectorAll(".photo-item");
+    var buttons = document.querySelectorAll(".photo-filter button");
+    var box;
+    function bind() {
+      if (box) box.destroy();
+      box = GLightbox({ selector: ".photo-item:not([hidden])", loop: true });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var tag = b.dataset.tag;
+        buttons.forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+        items.forEach(function (i) { i.hidden = tag !== "" && i.dataset.tags.indexOf("|" + tag + "|") < 0; });
+        bind();
+      });
+    });
+    bind();
+  })();
+</script>

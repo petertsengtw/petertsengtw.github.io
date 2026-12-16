@@ -49,6 +49,13 @@ bundle exec jekyll serve
 
 4. 想先不公開的草稿，放在 `_posts/private/`（這個目錄已經被 `.gitignore` 排除，不會被推上去）。
 
+## 相簿（/photos/）
+
+1. 把照片放進 `photo_inbox/`（這個資料夾不會上傳）。
+2. 執行 `python3 bin/add_photos.py`，會縮圖、移除拍攝位置等資訊。
+3. 打開 `_data/photos.yml`，在最下面新增的幾筆填 `caption`、`place`、`tags: [花蓮, 親子]`。
+4. commit 並 push `_data/photos.yml` 和 `assets/photos/`。
+
 ## 產生社群分享文案草稿
 
 文章寫完後，可以用這個小工具自動產生一段分享用的文案（標題、開頭鉤子、連結、hashtag）：
