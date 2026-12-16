@@ -1,6 +1,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 
-{% assign photos = site.data.photos | sort: "date" | reverse %}
+{% comment %} 日期新的在前；同一天的照片維持 photos.yml 裡的順序。 {% endcomment %}
+{% assign days = site.data.photos | group_by: "date" | sort: "name" | reverse %}
+{% assign photos = "" | split: "" %}
+{% for d in days %}{% assign photos = photos | concat: d.items %}{% endfor %}
 {% if include.album %}{% assign photos = photos | where: "album", include.album %}{% endif %}
 {% assign all_tags = "" | split: "" %}
 {% for p in photos %}{% if p.tags %}{% assign all_tags = all_tags | concat: p.tags %}{% endif %}{% endfor %}
