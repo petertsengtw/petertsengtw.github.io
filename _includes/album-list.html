@@ -1,0 +1,26 @@
+{% assign albums = site.albums | sort: "date" | reverse %}
+
+<p><a href="{{ '/photos/all/' | relative_url }}">看所有照片（{{ site.data.photos | size }} 張，可依標籤篩選）</a></p>
+
+<div class="album-grid">
+  {% for a in albums %}
+  {% assign items = site.data.photos | where: "album", a.slug | sort: "date" %}
+  {% if items.size > 0 %}
+  {% assign cover = items | first %}
+  {% if a.cover %}{% assign picked = items | where: "image", a.cover | first %}{% if picked %}{% assign cover = picked %}{% endif %}{% endif %}
+  <a class="album-card" href="{{ a.url | relative_url }}">
+    <img src="{{ cover.thumb | relative_url }}" alt="" loading="lazy">
+    <span class="album-title">{{ a.title | escape }}</span>
+    <span class="album-count">{{ items.size }} 張</span>
+  </a>
+  {% endif %}
+  {% endfor %}
+</div>
+
+<style>
+  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2em; }
+  .page__content a.album-card { display: flex; flex-direction: column; text-decoration: none; }
+  .album-card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0 0 .4em; border: 1px solid var(--site-border); border-radius: var(--site-radius); }
+  .album-title { color: var(--site-heading); font-weight: bold; }
+  .album-count { color: var(--site-fg-dim); font-size: .8em; }
+</style>

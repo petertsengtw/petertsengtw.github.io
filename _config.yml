@@ -63,6 +63,14 @@ timezone: "Asia/Taipei" # 設定時區，確保文章日期正確
 future: true             # 允許發布當日文章（避免時區差導致被視為未來文章）
 
 # -------------------------------------------------------------------------
+# Collections（相簿：一本相簿一個 _albums/名稱.md，網址 /photos/名稱/）
+# -------------------------------------------------------------------------
+collections:
+  albums:
+    output: true
+    permalink: /photos/:name/
+
+# -------------------------------------------------------------------------
 # Author Data (作者資訊 - 顯示在側邊欄)
 # -------------------------------------------------------------------------
 author:
@@ -126,6 +134,16 @@ defaults:
       toc: true             # 開啟目錄 (Table of Contents)
       toc_sticky: true      # 目錄固定在右側隨捲動移動
       toc_label: "目錄"      # 目錄的標題文字
+
+  # 相簿頁的預設設定
+  - scope:
+      path: ""
+      type: albums
+    values:
+      layout: album
+      classes: wide
+      author_profile: false
+      share: false
 
   # _pages (一般頁面) 的預設設定
   - scope:

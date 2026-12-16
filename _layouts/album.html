@@ -1,0 +1,14 @@
+---
+layout: single
+---
+
+<p><a href="{{ '/photos/' | relative_url }}">← 所有相簿</a></p>
+
+{{ content }}
+
+{% include photo-grid.html album=page.slug %}
+
+<style>
+  /* 相簿不需要主題的更新日期與上下頁按鈕 */
+  .page__date, .page__inner-wrap > .pagination { display: none !important; }
+</style>

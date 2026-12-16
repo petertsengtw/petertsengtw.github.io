@@ -1,11 +1,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
 
 {% assign photos = site.data.photos | sort: "date" | reverse %}
+{% if include.album %}{% assign photos = photos | where: "album", include.album %}{% endif %}
 {% assign all_tags = "" | split: "" %}
 {% for p in photos %}{% if p.tags %}{% assign all_tags = all_tags | concat: p.tags %}{% endif %}{% endfor %}
 {% assign all_tags = all_tags | uniq %}
 
-<div class="photo-filter">
+<div class="photo-filter"{% if all_tags.size < 2 %} hidden{% endif %}>
   <button type="button" class="btn" data-tag="" aria-pressed="true">全部</button>
   {% for t in all_tags %}<button type="button" class="btn" data-tag="{{ t | escape }}" aria-pressed="false">{{ t | escape }}</button>{% endfor %}
 </div>
@@ -22,6 +23,7 @@
 </div>
 
 <style>
+  .photo-filter[hidden] { display: none; }
   .photo-filter { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: 1em; }
   .photo-filter .btn { margin: 0; cursor: pointer; }
   .photo-filter .btn[aria-pressed="true"] { border-color: var(--site-accent) !important; color: var(--site-accent) !important; }

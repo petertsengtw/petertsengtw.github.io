@@ -51,10 +51,11 @@ bundle exec jekyll serve
 
 ## 相簿（/photos/）
 
-1. 把照片放進 `photo_inbox/`（這個資料夾不會上傳）。
-2. 執行 `python3 bin/add_photos.py`，會縮圖、移除拍攝位置等資訊。
+1. 在 `photo_inbox/` 開一個子資料夾，名稱就是相簿名稱，把照片放進去（這個資料夾不會上傳）。直接放在 `photo_inbox/` 的歸到「隨手拍」。
+2. 執行 `python3 bin/add_photos.py`，會縮圖、移除拍攝位置等資訊，並自動建立 `_albums/相簿名稱.md`。
 3. 打開 `_data/photos.yml`，在最下面新增的幾筆填 `caption`、`place`、`tags: [花蓮, 親子]`。
-4. commit 並 push `_data/photos.yml` 和 `assets/photos/`。
+4. 相簿說明寫在 `_albums/相簿名稱.md` 的 front matter 下方；封面預設是最早的一張，要換就加 `cover: /assets/photos/檔名.jpg`。
+5. commit 並 push `_albums/`、`_data/photos.yml` 和 `assets/photos/`。
 
 ## 產生社群分享文案草稿
 
