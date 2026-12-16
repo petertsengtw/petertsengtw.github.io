@@ -1,5 +1,5 @@
 ---
-title: "White water rafting"
+title: "秀姑巒溪泛舟"
 date: 2013-01-01
 cover: /assets/photos/2026-12-16-d9ce1470.jpg
 ---
